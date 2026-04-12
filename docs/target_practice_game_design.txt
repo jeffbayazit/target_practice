@@ -1,0 +1,28 @@
+Target Practice: Game Design Summary
+
+Target Practice is a vertical 2D shooter developed in Python using thePygame library. The game is designed as a focused accuracy challenge where the player controls a ship at the bottom of the screen with the goal of hitting a single, horizontally moving target at the top.
+
+Core Design & Mechanics
+
+Vertical Orientation: Unlike the original horizontal prototype, the game uses a vertical coordinate system (800x800) where the ship resides at the `midbottom` and projectiles travel up the y-axis toward y=0.
+
+Player Control: The player manages a ship that moves strictly along the x-axis (Left/Right) using the keyboard arrow keys, controlled via movement flags within the `Ship` class.
+
+Target Behavior: A single rectangular target oscillates horizontally across the top of the screen. It utilizes a "direction" setting to flip its movement whenever it detects a collision with the screen edges.
+
+Projectile Logic: The ship fires bullets from its `midtop` position. To maintain a challenge, the game limits the number of active bullets allowed on screen at once.
+
+Dynamic Difficulty: The game implements a "Speedup Scale". Every time a bullet successfully collides with the target, the game increases the speed of the ship, the bullets, and the target, progressively raising the difficulty.
+
+Win/Loss Condition: The game tracks "misses"—bullets that travel past the target and exit the top of the screen. The player is allowed a maximum of three misses before the game state transitions to `inactive`, requiring a restart via the "Play" button.
+
+Technical Architecture
+The project follows an Object-Oriented Programming (OOP) approach, splitting logic into modular files to ensure the code is maintainable and scalable:
+
+File Primary Responsibility
+`tp.py`		The main entry point; manages the game loop, events, and collisions.
+`settings.py`	Centralizes all static and dynamic game parameters (speeds, colors, dimensions).
+`ship.py`	Manages the player's ship image, movement logic, and screen boundaries.
+`target.py`	Controls the target's automated movement and edge-detection logic.
+`bullet.py`	Handles the physics and rendering of projectiles.
+`game_stats.py`	Tracks the state of the game, including the "miss" counter.

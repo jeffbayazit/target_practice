@@ -1,0 +1,21 @@
+button.py (Class: Button)
+Handles the UI for starting the game.
+
+VARIABLES
+
+self.width, self.height:
+Dimensions of the button.
+
+self.button_color, self.text_color:
+Visual color settings.
+
+self.msg_image:
+The rendered text surface.
+
+FUNCTIONS
+
+_prep_msg(msg):
+Renders the string into an image and centers it.
+
+draw_button():
+Draws the color block and the text to the screen.

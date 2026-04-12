@@ -1,0 +1,15 @@
+game_stats.py (Class: GameStats)
+Tracks the numeric state of the session.
+
+VARIABLES
+
+self.ships_left:
+Remaining lives (linked to ship_limit).
+
+self.misses:
+Counter for bullets that leave the screen without hitting the target.
+
+FUNCTIONS
+
+reset_stats():
+Re-initializes stats at the start of a new game.

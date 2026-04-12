@@ -1,0 +1,42 @@
+Project Architecture Overview
+
+The game uses an Object-Oriented Programming (OOP) structure, where tp.py acts as the central controller for the entire system.
+
+1. Game Infrastructure
+
+These files define the "how" and "where" of the game environment.
+
+settings.py:
+Acts as the central database, storing static values like screen dimensions (800 x 800) and dynamic values like target_speed.
+
+game_stats.py:
+A lightweight file that tracks session-specific data, such as the misses counter used for the "Game Over" logic.
+
+button.py:
+Manages the UI, specifically the "Play" button rendered via the _prep_msg and draw_button functions.
+
+2. Game Entities (The Actors)
+
+These classes manage the specific behavior of the objects you see on screen.
+
+ship.py:
+Controls the player's rocket at the bottom of the screen, using moving_left and moving_right flags to update its x-position.
+
+target.py:
+Manages the red rectangle at the top. It uses check_edges to detect screen boundaries and flip its target_direction.
+
+bullet.py:
+Handles projectiles. It tracks the vertical y-position to move the bullet toward the top of the screen (y=0).
+
+3. The Engine (tp.py)
+
+This is where all the files above are instantiated and connected:
+
+Event Handling:
+_check_keydown_events and _check_keyup_events bridge user input to the ship's movement flags.
+
+Physics & Collision:
+_update_bullets handles the interaction between bullet sprites and the target sprite.
+
+Game Flow:
+_handle_miss increments the miss counter and toggles game_active to False if three misses occur.

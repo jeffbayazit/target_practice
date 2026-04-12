@@ -1,0 +1,18 @@
+bullet.py (Class: Bullet)
+Manages individual projectile sprites.
+
+VARIABLES
+
+self.rect:
+The projectile's rectangle, initialized at the ship's midtop.
+
+self.y:
+Float used to track vertical position as it moves up.
+
+FUNCTIONS
+
+update():
+Decreases self.y to move the bullet toward the top ($y=0$).
+
+draw_bullet():
+Renders the rectangle to the screen surface.

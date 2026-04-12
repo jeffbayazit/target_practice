@@ -1,0 +1,46 @@
+This file acts as the central database for the game's configuration.
+
+VARIABLES (STATIC)
+
+self.screen_width, self.screen_height:
+Integer dimensions (800x800).
+
+self.bg_color:
+RGB tuple for the light gray background.
+
+self.ship_limit:
+The total lives/attempts allowed (3).
+
+self.bullet_width, self.bullet_height:
+Dimensions for the vertical projectiles.
+
+self.bullet_color:
+Dark gray color for bullets.
+
+self.bullets_allowed:
+Max bullets allowed on screen (3).
+
+self.speedup_scale:
+Multiplier (1.1) used to increase difficulty.
+
+VARIABLES (DYNAMIC)
+
+self.ship_speed:
+Current horizontal movement speed of the ship.
+
+self.bullet_speed:
+Current vertical travel speed of bullets.
+
+self.target_speed:
+Current horizontal speed of the red target.
+
+self.target_direction:
+Integer (1 or -1) indicating right or left movement.
+
+FUNCTIONS
+
+initialize_dynamic_settings():
+Sets the starting speeds and direction at game launch.
+
+increase_speed():
+Multiplies dynamic speeds by speedup_scale when a hit occurs.

@@ -1,0 +1,27 @@
+target.py (Class: Target)
+Handles the automated target rectangle at the top of the screen.
+
+VARIABLES
+
+self.width, self.height:
+Dimensions (100x20) of the target.
+
+self.color:
+RGB tuple for the red target.
+
+self.image:
+A created pygame.Surface filled with self.color.
+
+self.x:
+Float used to track precise horizontal position.
+
+FUNCTIONS
+
+check_edges():
+Returns True if the target hits the left or right screen edge.
+
+update():
+Moves the target horizontally based on target_speed and target_direction.
+
+center_target():
+Resets the target to its starting top-center position.

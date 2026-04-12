@@ -1,0 +1,51 @@
+tp.py (Class: TargetPractice)
+The "Executive Officer" that runs the game loop and connects all other files.
+
+VARIABLES
+
+self.screen:
+The main display surface.
+
+self.clock:
+Tracks time to manage the frame rate (60 FPS).
+
+self.game_active:
+Boolean that toggles between the Play button and the game.
+
+self.bullets:
+A pygame.sprite.Group to manage multiple Bullet instances.
+
+FUNCTIONS
+
+run_game():
+The main while loop.
+
+_check_events():
+Main event listener (Quit, Mouse, Keys).
+
+_check_play_button(mouse_pos):
+Checks if the player clicked "Play".
+
+_start_game_logic():
+Prepares the game state for active play.
+
+_check_keydown_events(event):
+Handles 'Right', 'Left', 'Q', 'P', and 'Space'.
+
+_check_keyup_events(event):
+Stops movement when keys are released.
+
+_fire_bullet():
+Instances a new Bullet if under the limit.
+
+_update_bullets():
+Handles bullet movement, target collisions, and screen-exit misses.
+
+_handle_miss():
+Increments miss counter and checks for Game Over (3 misses).
+
+_check_target_edges():
+Calls the target's edge check and flips target_direction.
+
+_update_screen():
+Clears the screen and draws active assets (Ship/Target/Bullets or Button).

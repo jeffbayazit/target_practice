@@ -1,0 +1,27 @@
+ship.py (Class: Ship)
+Manages the player's asset and movement.
+
+VARIABLES
+
+self.image:
+The loaded ship.bmp surface.
+
+self.rect:
+The rectangular boundary of the ship image.
+
+self.x:
+Float used to track precise horizontal position.
+
+self.moving_left, self.moving_right:
+Boolean flags for keyboard input.
+
+FUNCTIONS
+
+update():
+Adjusts self.x based on movement flags and screen boundaries.
+
+blitme():
+Draws the ship image at its current rect position.
+
+center_ship():
+Resets the ship to the bottom-center of the screen.
